@@ -19,22 +19,17 @@ const agents = [
   '#ff5c9d',
 ]
 
-const TYPING_INTERVAL = 65
+const TYPING_INTERVAL = 55
+const MOBILE_TYPING_INTERVAL = 55
 const PAUSE_BETWEEN_TARGETS = 7
 const RIGHT_SIDE_DELAY = 4
 
 const getTextNodes = (element) => {
-  const walker = document.createTreeWalker(
-    element,
-    NodeFilter.SHOW_TEXT
-  )
-
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
   const nodes = []
   let node
 
-  while ((node = walker.nextNode())) {
-    nodes.push(node)
-  }
+  while ((node = walker.nextNode())) nodes.push(node)
 
   return nodes
 }
@@ -113,23 +108,14 @@ const revealCharacters = (typing, count) => {
   let remaining = count
 
   typing.textNodes.forEach((item) => {
-    const visible = Math.min(
-      remaining,
-      item.original.length
-    )
-
+    const visible = Math.min(remaining, item.original.length)
     item.clone.textContent = item.original.slice(0, visible)
-
     remaining -= visible
   })
 }
 
 const getCharacterPosition = (element, characterIndex) => {
-  const walker = document.createTreeWalker(
-    element,
-    NodeFilter.SHOW_TEXT
-  )
-
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
   let remaining = characterIndex
   let node
 
@@ -138,10 +124,8 @@ const getCharacterPosition = (element, characterIndex) => {
 
     if (remaining < length) {
       const range = document.createRange()
-
       range.setStart(node, remaining)
       range.setEnd(node, remaining + 1)
-
       return range.getBoundingClientRect()
     }
 
@@ -153,16 +137,13 @@ const getCharacterPosition = (element, characterIndex) => {
 
 const getActiveSection = (sections) => {
   const center = window.innerHeight / 2
-
   let active = null
   let closestDistance = Infinity
 
   sections.forEach((section) => {
     const rect = section.getBoundingClientRect()
 
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
-      return
-    }
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return
 
     const sectionCenter = Math.max(
       rect.top,
@@ -180,7 +161,7 @@ const getActiveSection = (sections) => {
   return active
 }
 
-const createCursorElement = (color) => {
+const createCursorElement = (color, isMobile = false) => {
   const wrapper = document.createElement('div')
 
   Object.assign(wrapper.style, {
@@ -211,31 +192,33 @@ const createCursorElement = (color) => {
   const arrow = document.createElement('div')
 
   Object.assign(arrow.style, {
-    width: '17px',
-    height: '21px',
+    width: isMobile ? '15px' : '17px',
+    height: isMobile ? '19px' : '21px',
     background: color,
-    clipPath:
-      'polygon(0 0, 0 100%, 35% 73%, 58% 100%, 73% 91%, 50% 65%, 100% 65%)',
-    filter: `drop-shadow(0 0 5px ${color})`,
+    clipPath: 'polygon(0 0, 0 100%, 35% 73%, 58% 100%, 73% 91%, 50% 65%, 100% 65%)',
+    filter: `drop-shadow(0 0 ${isMobile ? '2px' : '5px'} ${color})`,
   })
 
   wrapper.appendChild(arrow)
-
   document.body.appendChild(highlight)
   document.body.appendChild(wrapper)
 
   return { wrapper, highlight }
 }
 
-const createTrack = (targets, startDelay = 0) => {
-  const cursors = agents.map((color) =>
-    createCursorElement(color)
+const createTrack = (
+  targets,
+  startDelay = 0,
+  cursorAgents = agents,
+  isMobile = false
+) => {
+  const cursors = cursorAgents.map((color) =>
+    createCursorElement(color, isMobile)
   )
 
-  const states = agents.map((_, index) => ({
+  const states = cursorAgents.map((_, index) => ({
     targets: targets.filter(
-      (_, targetIndex) =>
-        targetIndex % agents.length === index
+      (_, targetIndex) => targetIndex % cursorAgents.length === index
     ),
     targetIndex: 0,
     characterIndex: 0,
@@ -252,7 +235,11 @@ function GlobalAgents() {
   const shouldReduceMotion = useReducedMotion()
 
   useLayoutEffect(() => {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches
+
     if (shouldReduceMotion) return
+
+    const activeAgents = isMobile ? agents.slice(0, 3) : agents
 
     const sections = Array.from(
       document.querySelectorAll('section[id]')
@@ -279,12 +266,9 @@ function GlobalAgents() {
       target.style.visibility = 'hidden'
     })
 
-    // Group targets by section.
     const sectionGroups = new Map()
 
-    sections.forEach((section) => {
-      sectionGroups.set(section, [])
-    })
+    sections.forEach((section) => sectionGroups.set(section, []))
 
     targets.forEach((target) => {
       const section = target.closest('section') || sections[0]
@@ -294,7 +278,6 @@ function GlobalAgents() {
       }
     })
 
-    // Create independent typing tracks.
     const sectionTracks = new Map()
 
     sectionGroups.forEach((sectionTargets, section) => {
@@ -313,27 +296,33 @@ function GlobalAgents() {
         )
 
         sectionTracks.set(section, [
-          // Left side begins immediately.
-          createTrack(leftTargets, 0),
-
-          // Right side starts shortly after the heading.
-          createTrack(rightTargets, RIGHT_SIDE_DELAY),
-
-          // Remaining home elements.
-          createTrack(otherTargets, RIGHT_SIDE_DELAY),
+          createTrack(leftTargets, 0, activeAgents, isMobile),
+          createTrack(
+            rightTargets,
+            RIGHT_SIDE_DELAY,
+            activeAgents,
+            isMobile
+          ),
+          createTrack(
+            otherTargets,
+            RIGHT_SIDE_DELAY,
+            activeAgents,
+            isMobile
+          ),
         ])
       } else {
         sectionTracks.set(section, [
-          createTrack(sectionTargets),
+          createTrack(sectionTargets, 0, activeAgents, isMobile),
         ])
       }
     })
 
     let activeSection = null
+    let previousSection = null
     let typingTimer = null
     let animationFrame = null
+    let lastFrameTime = 0
 
-    // Advance every active track independently.
     const typeCharacters = () => {
       if (!activeSection) return
 
@@ -359,22 +348,21 @@ function GlobalAgents() {
 
           if (!state.typing) {
             state.typing = createTypingClone(target)
+
+            // Restore previously typed characters.
+            if (state.characterIndex > 0) {
+              revealCharacters(state.typing, state.characterIndex)
+            }
           }
 
           const typing = state.typing
 
           if (state.characterIndex < typing.totalCharacters) {
             state.characterIndex++
-
-            revealCharacters(
-              typing,
-              state.characterIndex
-            )
+            revealCharacters(typing, state.characterIndex)
           } else {
             typing.clone.remove()
-
-            target.style.visibility =
-              originalVisibility.get(target)
+            target.style.visibility = originalVisibility.get(target)
 
             state.targetIndex++
             state.characterIndex = 0
@@ -386,89 +374,122 @@ function GlobalAgents() {
       })
     }
 
-    // Continuously track scrolling and cursor positions.
-    const trackPositions = () => {
-      const currentSection = getActiveSection(sections)
+    // Hide unfinished clones without resetting typing progress.
+    const hideSectionCursors = (section) => {
+      if (!section) return
 
-      activeSection = currentSection
+      const tracks = sectionTracks.get(section)
 
-      // Hide every cursor before recalculating positions.
-      sectionTracks.forEach((tracks) => {
-        tracks.forEach((track) => {
-          track.cursors.forEach(({ wrapper, highlight }) => {
-            wrapper.style.display = 'none'
-            highlight.style.display = 'none'
-          })
-        })
-      })
+      if (!tracks) return
 
-      sectionTracks.forEach((tracks, section) => {
-        tracks.forEach((track) => {
-          track.states.forEach((state, index) => {
-            if (!state.typing) return
+      tracks.forEach((track) => {
+        track.states.forEach((state) => {
+          if (state.typing) {
+            state.typing.clone.remove()
 
             const target = state.targets[state.targetIndex]
 
-            if (!target) return
-
-            const rect = target.getBoundingClientRect()
-
-            Object.assign(state.typing.clone.style, {
-              top: `${rect.top}px`,
-              left: `${rect.left}px`,
-              width: `${rect.width}px`,
-              height: `${rect.height}px`,
-            })
-
-            if (
-              section !== currentSection ||
-              !state.characterIndex
-            ) {
-              return
+            // Keep unfinished original text hidden.
+            if (target) {
+              target.style.visibility = 'hidden'
             }
 
-            const characterRect = getCharacterPosition(
-              state.typing.clone,
-              state.characterIndex - 1
-            )
+            // Preserve characterIndex and targetIndex.
+            state.typing = null
+            state.position = null
+          }
+        })
 
-            if (!characterRect || !characterRect.height) {
-              return
-            }
-
-            state.position = {
-              x: characterRect.right,
-              y: characterRect.top,
-              width: Math.max(characterRect.width, 2),
-              height: characterRect.height,
-            }
-
-            const cursor = track.cursors[index]
-
-            cursor.wrapper.style.display = 'block'
-            cursor.highlight.style.display = 'block'
-
-            cursor.wrapper.style.transform =
-              `translate3d(${state.position.x}px, ${state.position.y}px, 0)`
-
-            cursor.highlight.style.transform =
-              `translate3d(${state.position.x - state.position.width}px, ${state.position.y}px, 0)`
-
-            cursor.highlight.style.width =
-              `${state.position.width}px`
-
-            cursor.highlight.style.height =
-              `${state.position.height}px`
-          })
+        track.cursors.forEach(({ wrapper, highlight }) => {
+          wrapper.style.display = 'none'
+          highlight.style.display = 'none'
         })
       })
+    }
 
+    const trackPositions = (timestamp) => {
       animationFrame = window.requestAnimationFrame(trackPositions)
+
+      if (isMobile && timestamp - lastFrameTime < 50) {
+        return
+      }
+
+      lastFrameTime = timestamp
+
+      const currentSection = getActiveSection(sections)
+
+      if (currentSection !== previousSection) {
+        hideSectionCursors(previousSection)
+        previousSection = currentSection
+      }
+
+      activeSection = currentSection
+
+      if (!activeSection) return
+
+      const tracks = sectionTracks.get(activeSection)
+
+      if (!tracks) return
+
+      tracks.forEach((track) => {
+        track.cursors.forEach(({ wrapper, highlight }) => {
+          wrapper.style.display = 'none'
+          highlight.style.display = 'none'
+        })
+
+        track.states.forEach((state, index) => {
+          if (!state.typing || !state.characterIndex) return
+
+          const target = state.targets[state.targetIndex]
+
+          if (!target) return
+
+          const rect = target.getBoundingClientRect()
+
+          Object.assign(state.typing.clone.style, {
+            top: `${rect.top}px`,
+            left: `${rect.left}px`,
+            width: `${rect.width}px`,
+            height: `${rect.height}px`,
+          })
+
+          const characterRect = getCharacterPosition(
+            state.typing.clone,
+            state.characterIndex - 1
+          )
+
+          if (!characterRect || !characterRect.height) return
+
+          state.position = {
+            x: characterRect.right,
+            y: characterRect.top,
+            width: Math.max(characterRect.width, 2),
+            height: characterRect.height,
+          }
+
+          const cursor = track.cursors[index]
+
+          cursor.wrapper.style.display = 'block'
+          cursor.highlight.style.display = 'block'
+
+          cursor.wrapper.style.transform =
+            `translate3d(${state.position.x}px, ${state.position.y}px, 0)`
+
+          cursor.highlight.style.transform =
+            `translate3d(${state.position.x - state.position.width}px, ${state.position.y}px, 0)`
+
+          cursor.highlight.style.width =
+            `${state.position.width}px`
+
+          cursor.highlight.style.height =
+            `${state.position.height}px`
+        })
+      })
     }
 
     typingTimer = window.setInterval(
       typeCharacters,
-      TYPING_INTERVAL
+      isMobile ? MOBILE_TYPING_INTERVAL : TYPING_INTERVAL
     )
 
     animationFrame = window.requestAnimationFrame(trackPositions)
@@ -480,9 +501,7 @@ function GlobalAgents() {
       sectionTracks.forEach((tracks) => {
         tracks.forEach((track) => {
           track.states.forEach((state) => {
-            if (state.typing) {
-              state.typing.clone.remove()
-            }
+            if (state.typing) state.typing.clone.remove()
           })
 
           track.cursors.forEach(({ wrapper, highlight }) => {
@@ -493,8 +512,7 @@ function GlobalAgents() {
       })
 
       targets.forEach((target) => {
-        target.style.visibility =
-          originalVisibility.get(target)
+        target.style.visibility = originalVisibility.get(target)
       })
     }
   }, [shouldReduceMotion])
