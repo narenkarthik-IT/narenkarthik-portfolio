@@ -53,13 +53,13 @@ const Projects = () => {
 
       <div className="section-heading">
 
-        <span>MY RECENT WORK</span>
+        <span data-agent-target>MY RECENT WORK</span>
 
-        <h2>
+        <h2 data-agent-target>
           Featured <span className="gradient-text">Projects</span>
         </h2>
 
-        <p>
+        <p data-agent-target>
           Turning ideas into practical technology solutions.
         </p>
 
@@ -80,11 +80,11 @@ const Projects = () => {
 
             <div className="project-top">
 
-              <span className="project-number">
+              <span className="project-number" data-agent-target>
                 {project.number}
               </span>
 
-              <span className="project-category">
+              <span className="project-category" data-agent-target>
                 {project.category}
               </span>
 
@@ -96,26 +96,30 @@ const Projects = () => {
 
             <div className="project-content">
 
-              <h3>{project.title}</h3>
+              <h3 data-agent-target>{project.title}</h3>
 
-              <p className="project-description">
+              <p className="project-description" data-agent-target>
                 {project.description}
               </p>
 
-              <h4>KEY FEATURES</h4>
+              <h4 data-agent-target>KEY FEATURES</h4>
 
               <ul className="project-features">
                 {project.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
+                  <li key={feature} data-agent-target>
+                    {feature}
+                  </li>
                 ))}
               </ul>
 
-              <h4>TECHNOLOGIES USED</h4>
+              <h4 data-agent-target>TECHNOLOGIES USED</h4>
 
               <div className="project-tech">
 
                 {project.technologies.map((tech) => (
-                  <span key={tech}>{tech}</span>
+                  <span key={tech} data-agent-target>
+                    {tech}
+                  </span>
                 ))}
 
               </div>
@@ -127,6 +131,7 @@ const Projects = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="project-link primary-project-link"
+                  data-agent-target
                 >
                   <FaGithub size={17} />
                   GitHub Repository
@@ -138,6 +143,7 @@ const Projects = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="project-link"
+                  data-agent-target
                 >
                   View Project Report
                   <ExternalLink size={15} />
@@ -149,7 +155,9 @@ const Projects = () => {
 
             <div className="project-card-footer">
 
-              <span>PROJECT / {project.number}</span>
+              <span data-agent-target>
+                PROJECT / {project.number}
+              </span>
 
               <ArrowUpRight size={19} />
 

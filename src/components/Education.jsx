@@ -6,7 +6,6 @@ import {
   Cloud,
   Mic,
   Code2,
-  BrainCircuit,
   ExternalLink
 } from 'lucide-react'
 
@@ -49,28 +48,22 @@ const Education = () => {
       className="education-section section-padding"
       id="education"
     >
-
-      {/* SECTION HEADING */}
-
       <div className="section-heading">
+        <span data-agent-target>
+          MY ACADEMIC BACKGROUND
+        </span>
 
-        <span>MY ACADEMIC BACKGROUND</span>
-
-        <h2>
+        <h2 data-agent-target>
           Education & <span className="gradient-text">Certifications</span>
         </h2>
 
-        <p>
+        <p data-agent-target>
           Building knowledge through education and continuous learning.
         </p>
-
       </div>
 
-      {/* EDUCATION */}
-
       <div className="education-container">
-
-        <h3 className="education-subtitle">
+        <h3 className="education-subtitle" data-agent-target>
           <GraduationCap size={23} />
           Education
         </h3>
@@ -82,49 +75,43 @@ const Education = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-
           <div className="education-icon">
             <GraduationCap size={30} />
           </div>
 
           <div className="education-details">
-
-            <span className="education-status">
+            <span className="education-status" data-agent-target>
               CURRENTLY PURSUING
             </span>
 
-            <h3>Bachelor of Technology</h3>
+            <h3 data-agent-target>
+              Bachelor of Technology
+            </h3>
 
-            <h4>Information Technology</h4>
+            <h4 data-agent-target>
+              Information Technology
+            </h4>
 
-            <p>
+            <p data-agent-target>
               Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala
               Engineering College
             </p>
 
-            <div className="education-duration">
+            <div className="education-duration" data-agent-target>
               2024 – 2028
             </div>
-
           </div>
-
         </motion.div>
-
       </div>
 
-      {/* CERTIFICATIONS */}
-
       <div className="certifications-container">
-
-        <h3 className="education-subtitle">
+        <h3 className="education-subtitle" data-agent-target>
           <Award size={23} />
           Certifications
         </h3>
 
         <div className="certifications-grid">
-
           {certificates.map((certificate, index) => (
-
             <motion.div
               className="certificate-card"
               key={certificate.title}
@@ -136,44 +123,43 @@ const Education = () => {
                 delay: index * 0.12
               }}
             >
-
               <div className="certificate-icon">
                 {certificate.icon}
               </div>
 
-              <span className="certificate-category">
+              <span className="certificate-category" data-agent-target>
                 {certificate.category}
               </span>
 
-              <h3>{certificate.title}</h3>
+              <h3 data-agent-target>
+                {certificate.title}
+              </h3>
 
-              <p>{certificate.organization}</p>
+              <p data-agent-target>
+                {certificate.organization}
+              </p>
 
               <div className="certificate-footer">
                 <Award size={16} />
-                <span>Certificate Completed</span>
+                <span data-agent-target>
+                  Certificate Completed
+                </span>
               </div>
-
-              {/* VIEW CERTIFICATE BUTTON */}
 
               <a
                 href={certificate.file}
                 target="_blank"
                 rel="noreferrer"
                 className="certificate-view-btn"
+                data-agent-target
               >
                 View Certificate
                 <ExternalLink size={15} />
               </a>
-
             </motion.div>
-
           ))}
-
         </div>
-
       </div>
-
     </section>
   )
 }

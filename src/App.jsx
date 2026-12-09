@@ -6,6 +6,7 @@ import Skills from './components/Skills'
 import Education from './components/Education'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
+import GlobalAgents from './components/GlobalAgents'
 
 import './App.css'
 
@@ -13,6 +14,7 @@ function App() {
   return (
     <>
       <Navbar />
+
       <Hero />
       <About />
       <Skills />
@@ -20,6 +22,9 @@ function App() {
       <Experience />
       <Education />
       <Contact />
+
+      {/* Global multi-cursor system */}
+      <GlobalAgents />
     </>
   )
 }

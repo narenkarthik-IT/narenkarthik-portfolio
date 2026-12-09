@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
+
 import {
   ArrowUpRight,
   Download,
   Code2,
   Cloud,
-  Terminal
+  Terminal,
+  Activity,
+  Cpu
 } from 'lucide-react'
 
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
@@ -13,66 +16,86 @@ const Hero = () => {
   return (
     <section className="hero" id="home">
 
+      {/* Background */}
       <div className="hero-background">
-        <div className="glow glow-one"></div>
-        <div className="glow glow-two"></div>
         <div className="grid-background"></div>
+        <div className="hero-glow"></div>
       </div>
 
       <div className="hero-container">
 
+        {/* LEFT: INTRODUCTION */}
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
         >
-
-          <div className="availability">
+          <div className="availability" data-agent-target>
             <span className="status-dot"></span>
-            OPEN TO INTERNSHIP OPPORTUNITIES
+            AVAILABLE FOR INTERNSHIP OPPORTUNITIES
           </div>
 
-          <p className="hero-greeting">HELLO, PROFESSIONALS! I'M</p>
+          <p className="hero-greeting" data-agent-target>
+            HELLO, I'M
+          </p>
 
-          <h1>
+          <h1 data-agent-target>
             Narenkarthik
             <br />
-            <span className="gradient-text">S.</span>
+            <span className="hero-name-accent">S.</span>
           </h1>
 
-          <h2>
-            Aspiring Software <span>Developer</span>
+          <h2 data-agent-target>
+            Aspiring Software <span>Engineer</span>
           </h2>
 
-          <p className="hero-description">
-            I'm a B.Tech Information Technology student passionate
-            about building software solutions, developing with Python,
-            and exploring cloud technologies. I love turning ideas
-            into meaningful digital experiences.
+          <p className="hero-description" data-agent-target>
+            B.Tech Information Technology student focused on
+            building software solutions with Python, exploring
+            AWS cloud architecture, and developing practical
+            applications that solve real-world problems.
           </p>
 
           <div className="hero-tags">
-            <span><Code2 size={16} /> Python Development</span>
-            <span><Cloud size={16} /> AWS Cloud</span>
-            <span><Terminal size={16} /> Software Engineering</span>
+            <span data-agent-target>
+              <Code2 size={16} />
+              Python Development
+            </span>
+
+            <span data-agent-target>
+              <Cloud size={16} />
+              AWS Cloud
+            </span>
+
+            <span data-agent-target>
+              <Terminal size={16} />
+              Software Engineering
+            </span>
           </div>
 
           <div className="hero-buttons">
-
-            <a href="#projects" className="primary-btn">
-              Explore My Work <ArrowUpRight size={19} />
+            <a
+              href="#projects"
+              className="primary-btn"
+              data-agent-target
+            >
+              Explore My Work
+              <ArrowUpRight size={18} />
             </a>
 
-            <a href="/resume.pdf" download className="secondary-btn">
+            <a
+              href="/resume.pdf"
+              download
+              className="secondary-btn"
+              data-agent-target
+            >
+              <Download size={17} />
               Download Resume
             </a>
-
           </div>
 
           <div className="hero-socials">
-
-            <span>CONNECT WITH ME</span>
+            <span data-agent-target>FIND ME ONLINE</span>
 
             <a
               href="https://github.com/narenkarthik-IT"
@@ -80,7 +103,7 @@ const Hero = () => {
               rel="noreferrer"
               aria-label="GitHub"
             >
-              <FaGithub size={21} />
+              <FaGithub size={18} />
             </a>
 
             <a
@@ -89,69 +112,157 @@ const Hero = () => {
               rel="noreferrer"
               aria-label="LinkedIn"
             >
-              <FaLinkedin size={21} />
+              <FaLinkedin size={18} />
             </a>
-
           </div>
-
         </motion.div>
 
+        {/* RIGHT: INTERACTIVE WORKSPACE */}
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
+          initial={{ opacity: 1, x: 0 }}
+          animate={{ opacity: 1, x: 0 }}
         >
+          <div className="workspace">
 
-          <div className="orbit orbit-one"></div>
-          <div className="orbit orbit-two"></div>
-
-          <div className="profile-card">
-
-            <div className="card-top">
-              <span className="card-dot"></span>
-              <span>DEVELOPER_PROFILE</span>
-            </div>
-
-            <div className="profile-symbol">
-              N<span>.</span>
-            </div>
-
-            <h3>Narenkarthik S</h3>
-            <p>Software Developer in Progress</p>
-
-            <div className="profile-divider"></div>
-
-            <div className="profile-info">
-              <div>
-                <span>EDUCATION</span>
-                <strong>B.Tech IT</strong>
+            {/* Window header */}
+            <div className="workspace-header">
+              <div className="window-controls">
+                <span></span>
+                <span></span>
+                <span></span>
               </div>
 
-              <div>
-                <span>GRADUATION</span>
-                <strong>2028</strong>
+              <div
+                className="workspace-title"
+                data-agent-target
+              >
+                NAREN / DEVELOPMENT_WORKSPACE
               </div>
 
-              <div>
-                <span>FOCUS</span>
-                <strong>Software & Cloud</strong>
+              <div
+                className="workspace-status"
+                data-agent-target
+              >
+                <span></span>
+                LIVE
               </div>
             </div>
 
-            <div className="card-footer">
-              <span>BUILDING THE FUTURE</span>
-              <span>01 / 01</span>
+            {/* Workspace information */}
+            <div className="workspace-toolbar">
+              <div>
+                <Terminal size={15} />
+                <span data-agent-target>main.py</span>
+              </div>
+
+              <span data-agent-target>PYTHON</span>
             </div>
 
+            {/* Code editor */}
+            <div className="code-editor">
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">01</span>
+                <span className="code-purple">class</span>
+                <span className="code-yellow"> Developer</span>:
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">02</span>
+                <span className="code-indent"></span>
+                <span className="code-purple">def</span>
+                <span className="code-blue"> __init__</span>(self):
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">03</span>
+                <span className="code-indent double"></span>
+                self.name =
+                <span className="code-green"> "Narenkarthik"</span>
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">04</span>
+                <span className="code-indent double"></span>
+                self.role =
+                <span className="code-green"> "Software Engineer"</span>
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">05</span>
+                <span className="code-indent double"></span>
+                self.focus = [
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">06</span>
+                <span className="code-indent triple"></span>
+                <span className="code-green">"Python"</span>,
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">07</span>
+                <span className="code-indent triple"></span>
+                <span className="code-green">"AWS Cloud"</span>,
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">08</span>
+                <span className="code-indent triple"></span>
+                <span className="code-green">"Software Development"</span>
+              </div>
+
+              <div className="code-line" data-agent-target>
+                <span className="line-number">09</span>
+                <span className="code-indent double"></span>
+                ]
+              </div>
+
+              <div className="code-line code-active" data-agent-target>
+                <span className="line-number">10</span>
+                <span className="code-purple">return</span>
+                <span className="code-yellow"> build_something_great()</span>
+                <span className="typing-caret"></span>
+              </div>
+            </div>
+
+            {/* Workspace footer */}
+            <div className="workspace-footer">
+              <div data-agent-target>
+                <Activity size={14} />
+                VISUAL SESSION
+              </div>
+
+              <div data-agent-target>
+                <Cpu size={14} />
+                BUILDING IN PUBLIC
+              </div>
+            </div>
           </div>
 
-        </motion.div>
+          {/* Floating information */}
+          <div
+            className="floating-label floating-label-top"
+            data-agent-target
+          >
+            <span className="floating-dot"></span>
+            PYTHON DEVELOPER
+          </div>
 
+          <div
+            className="floating-label floating-label-bottom"
+            data-agent-target
+          >
+            <Cloud size={15} />
+            AWS CLOUD
+          </div>
+        </motion.div>
       </div>
 
+      {/* Scroll indicator */}
       <div className="hero-bottom">
-        <span>SCROLL TO EXPLORE</span>
+        <span data-agent-target>SCROLL TO EXPLORE</span>
         <div className="scroll-line"></div>
       </div>
 

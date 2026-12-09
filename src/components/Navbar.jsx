@@ -14,7 +14,6 @@ const Navbar = () => {
     { name: 'Contact', href: '#contact' },
   ]
 
-  // Close menu when screen is resized to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 900) {
@@ -27,7 +26,6 @@ const Navbar = () => {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // Prevent background scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
 
@@ -39,22 +37,29 @@ const Navbar = () => {
   return (
     <nav className="navbar">
 
+      {/* Logo */}
       <a
         href="#home"
         className="nav-logo"
         onClick={() => setMenuOpen(false)}
       >
         <Code2 size={25} />
-        <span>
+
+        <span data-agent-target>
           NAREN<span className="gradient-text">.</span>
         </span>
       </a>
 
-      <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+      {/* Navigation links */}
+      <div
+        id="mobile-navigation"
+        className={`nav-links ${menuOpen ? 'active' : ''}`}
+      >
         {links.map((link) => (
           <a
             key={link.name}
             href={link.href}
+            data-agent-target
             onClick={() => setMenuOpen(false)}
           >
             {link.name}
@@ -62,14 +67,17 @@ const Navbar = () => {
         ))}
       </div>
 
+      {/* Contact button */}
       <a
         href="#contact"
         className="nav-contact"
+        data-agent-target
         onClick={() => setMenuOpen(false)}
       >
         Let's Talk <ArrowUpRight size={17} />
       </a>
 
+      {/* Mobile menu button */}
       <button
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}

@@ -40,13 +40,17 @@ const Skills = () => {
     <section className="skills section-padding" id="skills">
 
       <div className="section-heading">
-        <span>MY TECHNICAL EXPERTISE</span>
+        <span data-agent-target>
+          MY TECHNICAL EXPERTISE
+        </span>
 
-        <h2>
+        <h2 data-agent-target>
           Skills & <span className="gradient-text">Technologies</span>
         </h2>
 
-        <p>Technologies I use and continue to explore.</p>
+        <p data-agent-target>
+          Technologies I use and continue to explore.
+        </p>
       </div>
 
       <div className="skills-grid">
@@ -56,7 +60,7 @@ const Skills = () => {
           <motion.div
             className="skill-card"
             key={category.title}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -68,14 +72,16 @@ const Skills = () => {
                 {category.icon}
               </div>
 
-              <h3>{category.title}</h3>
+              <h3 data-agent-target>
+                {category.title}
+              </h3>
 
             </div>
 
             <div className="skill-tags">
 
               {category.skills.map((skill) => (
-                <span key={skill}>
+                <span key={skill} data-agent-target>
                   {skill}
                 </span>
               ))}

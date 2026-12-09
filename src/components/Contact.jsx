@@ -36,13 +36,13 @@ const Contact = () => {
 
       <div className="section-heading">
 
-        <span>GET IN TOUCH</span>
+        <span data-agent-target>GET IN TOUCH</span>
 
-        <h2>
+        <h2 data-agent-target>
           Let's Work <span className="gradient-text">Together</span>
         </h2>
 
-        <p>
+        <p data-agent-target>
           Have an opportunity or interesting project?
           I'd love to hear from you.
         </p>
@@ -61,9 +61,9 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
         >
 
-          <h3>Let's Connect</h3>
+          <h3 data-agent-target>Let's Connect</h3>
 
-          <p>
+          <p data-agent-target>
             I'm interested in software development opportunities,
             internships, cloud technologies and collaborative projects.
           </p>
@@ -73,6 +73,7 @@ const Contact = () => {
           <a
             href={`mailto:${EMAIL}`}
             className="contact-info-item"
+            data-agent-target
           >
 
             <div className="contact-info-icon">
@@ -80,8 +81,8 @@ const Contact = () => {
             </div>
 
             <div>
-              <span>Email</span>
-              <h4>{EMAIL}</h4>
+              <span data-agent-target>Email</span>
+              <h4 data-agent-target>{EMAIL}</h4>
             </div>
 
             <ArrowUpRight size={18} />
@@ -97,8 +98,8 @@ const Contact = () => {
             </div>
 
             <div>
-              <span>Location</span>
-              <h4>Chennai, Tamil Nadu, India</h4>
+              <span data-agent-target>Location</span>
+              <h4 data-agent-target>Chennai, Tamil Nadu, India</h4>
             </div>
 
           </div>
@@ -112,6 +113,7 @@ const Contact = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
+              data-agent-target
             >
               <FaGithub size={21} />
             </a>
@@ -121,6 +123,7 @@ const Contact = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
+              data-agent-target
             >
               <FaLinkedin size={21} />
             </a>
@@ -140,7 +143,7 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
         >
 
-          <h3>Send Me a Message</h3>
+          <h3 data-agent-target>Send Me a Message</h3>
 
           <div className="contact-input-group">
 
