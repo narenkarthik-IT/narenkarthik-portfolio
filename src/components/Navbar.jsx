@@ -45,7 +45,7 @@ const Navbar = () => {
       >
         <Code2 size={25} />
 
-        <span data-agent-target>
+        <span>
           NAREN<span className="gradient-text">.</span>
         </span>
       </a>
@@ -59,7 +59,6 @@ const Navbar = () => {
           <a
             key={link.name}
             href={link.href}
-            data-agent-target
             onClick={() => setMenuOpen(false)}
           >
             {link.name}
@@ -71,7 +70,6 @@ const Navbar = () => {
       <a
         href="#contact"
         className="nav-contact"
-        data-agent-target
         onClick={() => setMenuOpen(false)}
       >
         Let's Talk <ArrowUpRight size={17} />
